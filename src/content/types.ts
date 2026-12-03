@@ -14,6 +14,11 @@ export interface Project {
   video?: string
 }
 
+export interface Logo {
+  name: string
+  src: string
+}
+
 export interface Link {
   label: string
   url: string

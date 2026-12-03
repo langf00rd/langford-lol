@@ -5,8 +5,9 @@ const variants = {
   light: 'bg-surface text-ink hover:bg-[#ECECEA]'
 }
 
+// Other sites, email links and files open outside the app.
 const isExternal = (href: string) =>
-  href.startsWith('http') || href.startsWith('mailto:')
+  href.startsWith('http') || href.startsWith('mailto:') || href.endsWith('.pdf')
 
 export function PillLink(props: {
   href: string
@@ -21,7 +22,7 @@ export function PillLink(props: {
       href={href}
       target={external ? '_blank' : undefined}
       rel={external ? 'noreferrer' : undefined}
-      className={`inline-flex h-11 items-center justify-center rounded-full px-6 text-[15px] font-medium transition-colors ${variants[variant]}`}
+      className={`inline-flex h-11 items-center justify-center rounded-full px-4 text-[15px] font-medium transition-colors sm:px-6 ${variants[variant]}`}
     >
       {children}
     </Link>

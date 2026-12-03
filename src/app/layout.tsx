@@ -1,5 +1,5 @@
 import { SiteFooter } from '@/components/site/footer'
-import { SiteHeader } from '@/components/site/header'
+import { MotionProvider } from '@/components/site/motion-provider'
 import { profile, site } from '@/content'
 import { Analytics } from '@vercel/analytics/react'
 import type { Metadata } from 'next'
@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s // ${profile.shortName}` },
+  title: { default: site.title, template: `%s - ${profile.name}` },
   description: `${profile.intro} ${profile.introMuted}`,
   openGraph: {
     images: [
@@ -33,9 +33,10 @@ export default function RootLayout({
     <html lang="en" className={inter.variable}>
       <body className="flex min-h-screen flex-col font-sans">
         <Analytics />
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
+        <MotionProvider>
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+        </MotionProvider>
       </body>
     </html>
   )

@@ -1,11 +1,16 @@
+import { FadeIn } from '@/components/ui/fade-in'
 import { PillLink } from '@/components/ui/pill-link'
-import { hire, profile } from '@/content'
+import { aiTools, hire, profile, resumeUrl } from '@/content'
 import Image from 'next/image'
+import { LogoCycle } from './logo-cycle'
+
+// Photo, headline and buttons arrive one after another on page load.
+const stagger = 0.1
 
 export function Intro() {
   return (
-    <section className="flex flex-col items-center pb-20 pt-12 text-center md:pb-24 md:pt-20">
-      <div className="h-[118px] w-[118px] overflow-hidden rounded-full border border-line bg-surface">
+    <section className="flex flex-col items-center pb-20 pt-20 text-center md:pb-24 md:pt-32">
+      <FadeIn className="h-[118px] w-[118px] overflow-hidden rounded-full border border-line bg-surface">
         <Image
           src={profile.photo}
           alt={profile.name}
@@ -14,13 +19,26 @@ export function Intro() {
           priority
           className="h-full w-full origin-[50%_20%] scale-[1.3] object-cover grayscale"
         />
-      </div>
-      <h1 className="mt-8 max-w-[640px] text-[28px] leading-[1.3] tracking-heading md:text-[34px]">
-        {profile.intro} <span className="text-muted">{profile.introMuted}</span>
-      </h1>
-      <div className="mt-8">
+      </FadeIn>
+      <FadeIn delay={stagger} className="mt-8 max-w-[640px]">
+        <h1 className="text-[28px] leading-[1.3] tracking-heading md:text-[34px]">
+          {profile.introLead} <LogoCycle logos={aiTools} />{' '}
+          {profile.introTail}{' '}
+          <span className="text-muted">{profile.introMuted}</span>
+        </h1>
+      </FadeIn>
+      <FadeIn
+        delay={stagger * 2}
+        className="mt-8 flex flex-wrap justify-center gap-2"
+      >
         <PillLink href={hire.url}>{hire.label}</PillLink>
-      </div>
+        <PillLink href="/projects" variant="light">
+          projects
+        </PillLink>
+        <PillLink href={resumeUrl} variant="light">
+          resume
+        </PillLink>
+      </FadeIn>
     </section>
   )
 }
