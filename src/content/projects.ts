@@ -21,7 +21,7 @@ const allProjects: Project[] = [
     description: 'traffic camera alerts for ghana',
     url: 'https://hotspottraffic.com',
     featured: true,
-    image: image('hotspot', 750, 1200),
+    image: image('hotspot', 676, 1200),
     video: '/projects/hotspot.mp4'
   },
   {
