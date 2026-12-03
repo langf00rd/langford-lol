@@ -1,4 +1,5 @@
 const { fontFamily } = require('tailwindcss/defaultTheme')
+const plugin = require('tailwindcss/plugin')
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -24,5 +25,9 @@ module.exports = {
       }
     }
   },
-  plugins: []
+  plugins: [
+    // Styles for devices with a real hover, so touch screens never hide
+    // something that only appears on hover.
+    plugin(({ addVariant }) => addVariant('can-hover', '@media (hover: hover)'))
+  ]
 }

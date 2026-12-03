@@ -7,7 +7,8 @@ const image = (name: string, height: number, width = 2000): Media => ({
   height
 })
 
-export const projects: Project[] = [
+// Listed in any order: projects with a video always come first.
+const allProjects: Project[] = [
   {
     title: 'nox',
     description: 'dynamic island for android phones',
@@ -20,7 +21,8 @@ export const projects: Project[] = [
     description: 'traffic camera alerts for ghana',
     url: 'https://hotspottraffic.com',
     featured: true,
-    image: image('hotspot', 1000)
+    image: image('hotspot', 750, 1200),
+    video: '/projects/hotspot.mp4'
   },
   {
     title: 'prework',
@@ -41,8 +43,14 @@ export const projects: Project[] = [
     description: 'an infinite canvas for ideas, with ai',
     url: 'https://grein.studio',
     featured: true,
-    image: image('grein', 628, 1200)
+    image: image('grein', 676, 1200),
+    video: '/projects/grein.mp4'
   }
 ]
+
+// Stable sort, so projects keep their listed order within each group.
+export const projects = [...allProjects].sort(
+  (a, b) => Number(Boolean(b.video)) - Number(Boolean(a.video))
+)
 
 export const featuredProjects = projects.filter((p) => p.featured)
