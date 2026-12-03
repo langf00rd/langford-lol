@@ -1,3 +1,5 @@
+const { fontFamily } = require('tailwindcss/defaultTheme')
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -7,12 +9,20 @@ module.exports = {
   ],
   theme: {
     extend: {
-      backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic':
-          'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))'
+      colors: {
+        ink: '#1E1D1C',
+        muted: '#78756F',
+        surface: '#F5F5F4',
+        line: 'rgba(14, 14, 16, 0.08)'
+      },
+      fontFamily: {
+        sans: ['var(--font-inter)', ...fontFamily.sans]
+      },
+      letterSpacing: {
+        display: '-0.03em',
+        heading: '-0.02em'
       }
     }
   },
-  plugins: [require('@tailwindcss/typography')]
+  plugins: []
 }
