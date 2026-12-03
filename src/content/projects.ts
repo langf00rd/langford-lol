@@ -10,9 +10,9 @@ const image = (name: string, height: number, width = 2000): Media => ({
 export const projects: Project[] = [
   {
     title: 'nox',
-    description: 'island for any android',
+    description: 'dynamic island for android phones',
     featured: true,
-    image: image('nox', 1125),
+    image: image('nox', 1126),
     video: '/projects/nox.mp4'
   },
   {
