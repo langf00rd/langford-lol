@@ -5,12 +5,12 @@ import Image from 'next/image'
 export function Intro() {
   return (
     <section className="flex flex-col items-center pb-20 pt-12 text-center md:pb-24 md:pt-20">
-      <div className="h-[84px] w-[84px] overflow-hidden rounded-full border border-line bg-surface">
+      <div className="h-[118px] w-[118px] overflow-hidden rounded-full border border-line bg-surface">
         <Image
           src={profile.photo}
           alt={profile.name}
-          width={168}
-          height={168}
+          width={236}
+          height={236}
           priority
           className="h-full w-full origin-[50%_20%] scale-[1.3] object-cover grayscale"
         />
