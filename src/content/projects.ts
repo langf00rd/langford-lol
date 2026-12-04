@@ -17,7 +17,7 @@ const allProjects: Project[] = [
     video: '/projects/nox.mp4'
   },
   {
-    title: 'omniwidgets',
+    title: 'omni widgets',
     description: 'sleek android widgets',
     featured: true,
     image: image('omniwidgets', 676, 1200),
