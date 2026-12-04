@@ -10,16 +10,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s - ${profile.name}` },
   description: `${profile.intro} ${profile.introMuted}`,
-  openGraph: {
-    images: [
-      {
-        url: `/api/og?title=${encodeURIComponent(site.title)}`,
-        width: 1200,
-        height: 630,
-        alt: profile.name
-      }
-    ]
-  }
+  // The preview image itself comes from app/opengraph-image.tsx.
+  twitter: { card: 'summary_large_image' }
 }
 
 export default function RootLayout({
