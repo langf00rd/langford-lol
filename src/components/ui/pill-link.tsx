@@ -5,9 +5,9 @@ const variants = {
   light: 'bg-surface text-ink hover:bg-[#ECECEA]'
 }
 
-// Other sites, email links and files open outside the app.
+// Other sites and email links open outside the app.
 const isExternal = (href: string) =>
-  href.startsWith('http') || href.startsWith('mailto:') || href.endsWith('.pdf')
+  href.startsWith('http') || href.startsWith('mailto:')
 
 export function PillLink(props: {
   href: string

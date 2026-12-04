@@ -31,7 +31,8 @@ export const hire = {
   url: 'mailto:langfordquarshie21@gmail.com?subject=Reaching Out From Your Portfolio Website&body=I want to hire you for'
 }
 
-export const resumeUrl = '/resume.pdf'
+// /resume shows the PDF in a full-window frame.
+export const resume = { url: '/resume', file: '/resume.pdf' }
 
 export const socialLinks: Link[] = [
   { label: 'github', url: 'https://github.com/langf00rd' },

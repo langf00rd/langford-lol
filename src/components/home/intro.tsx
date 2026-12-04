@@ -1,6 +1,6 @@
 import { FadeIn } from '@/components/ui/fade-in'
 import { PillLink } from '@/components/ui/pill-link'
-import { aiTools, hire, profile, resumeUrl } from '@/content'
+import { aiTools, hire, profile, resume } from '@/content'
 import Image from 'next/image'
 import { LogoCycle } from './logo-cycle'
 
@@ -35,7 +35,7 @@ export function Intro() {
         <PillLink href="/projects" variant="light">
           projects
         </PillLink>
-        <PillLink href={resumeUrl} variant="light">
+        <PillLink href={resume.url} variant="light">
           resume
         </PillLink>
       </FadeIn>

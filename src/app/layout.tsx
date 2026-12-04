@@ -1,5 +1,3 @@
-import { SiteFooter } from '@/components/site/footer'
-import { MotionProvider } from '@/components/site/motion-provider'
 import { profile, site } from '@/content'
 import { Analytics } from '@vercel/analytics/react'
 import type { Metadata } from 'next'
@@ -31,12 +29,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className="flex min-h-screen flex-col font-sans">
+      <body className="font-sans">
         <Analytics />
-        <MotionProvider>
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-        </MotionProvider>
+        {children}
       </body>
     </html>
   )
