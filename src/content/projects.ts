@@ -17,6 +17,13 @@ const allProjects: Project[] = [
     video: '/projects/nox.mp4'
   },
   {
+    title: 'omniwidgets',
+    description: 'sleek android widgets',
+    featured: true,
+    image: image('omniwidgets', 676, 1200),
+    video: '/projects/omniwidgets.mp4'
+  },
+  {
     title: 'hotspot',
     description: 'traffic camera alerts for ghana',
     url: 'https://hotspottraffic.com',
