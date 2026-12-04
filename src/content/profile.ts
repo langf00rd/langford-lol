@@ -9,6 +9,15 @@ export const site = {
 const introLead = "i'm langford, a senior ai-native"
 const introTail = 'product engineer.'
 
+// The muted line ends on a highlighted word. On hover it grows into
+// "humans + ai agents" and shows the note above it.
+const mutedLead = '9+ years building products for'
+const mutedHighlight = {
+  word: 'humans',
+  extra: '+ ai agents',
+  note: '1+ years building for ai agents'
+}
+
 export const profile = {
   name: 'langford k. quarshie',
   role: 'senior ai-native product engineer',
@@ -16,7 +25,9 @@ export const profile = {
   introLead,
   introTail,
   intro: `${introLead} ${introTail}`,
-  introMuted: '9+ years building products for humans'
+  mutedLead,
+  mutedHighlight,
+  introMuted: `${mutedLead} ${mutedHighlight.word}`
 }
 
 export const aiTools: Logo[] = [

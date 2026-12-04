@@ -2,6 +2,7 @@ import { FadeIn } from '@/components/ui/fade-in'
 import { PillLink } from '@/components/ui/pill-link'
 import { aiTools, hire, profile, resume } from '@/content'
 import Image from 'next/image'
+import { HighlightNote } from './highlight-note'
 import { LogoCycle } from './logo-cycle'
 
 // Photo, headline and buttons arrive one after another on page load.
@@ -22,9 +23,15 @@ export function Intro() {
       </FadeIn>
       <FadeIn delay={stagger} className="mt-8 max-w-[640px]">
         <h1 className="text-[28px] leading-[1.3] tracking-heading md:text-[34px]">
-          {profile.introLead} <LogoCycle logos={aiTools} />{' '}
-          {profile.introTail}{' '}
-          <span className="text-muted">{profile.introMuted}</span>
+          {profile.introLead} <LogoCycle logos={aiTools} /> {profile.introTail}{' '}
+          <span className="text-muted">
+            {profile.mutedLead}{' '}
+            <HighlightNote
+              word={profile.mutedHighlight.word}
+              extra={profile.mutedHighlight.extra}
+              note={profile.mutedHighlight.note}
+            />
+          </span>
         </h1>
       </FadeIn>
       <FadeIn
